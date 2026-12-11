@@ -2768,6 +2768,7 @@ const INK='#a5a7ab',INK_ON='#063784';
 // Materials named by role. Selection maps each role to the site's blues.
 const ROLE={
  spray:{base:'#fcfcfc',on:'#fcfcfc'},
+ water:{base:'#e3e8ee',on:'#bfe0ff'},
  chalk:{base:'#fcfcfc',on:'#4298ff'},lime:{base:'#eef1f4',on:'#75b6ff'},glass:{base:'#dfe5ec',on:'#0651bc'},
  accent:{base:'#f4f6f8',on:'#0e76ff'},core:{base:'#e9edf2',on:'#1879fa'},
  asphalt:{base:'#e1e1e1'},pave:{base:'#efefef'},ground:{base:'#f5f5f5'},mark:{base:'#fbfbfb'},
@@ -2970,23 +2971,55 @@ const moving={};
  b.add(new THREE.ExtrudeGeometry(tri,{depth:d+.7,bevelEnabled:false}).translate(cx,base+h+.48,z-.1),'chalk');
  const pz=z+d+1.1, px=cx-3.3;
  const pools=[];
+ // Two tiered fountains: a basin with a projecting coping, a pedestal carrying an upper bowl,
+ // Water is made only of moving droplets: a crown jet and an overflow from the bowl rim.
+ const lathe=(pts,seg=56)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),seg);
+ const arc=(a,c,e,r=.016)=>new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a,c,e),20,r,6,false);
+ const polar=(r,y,th)=>new THREE.Vector3(Math.cos(th)*r,y,Math.sin(th)*r);
  for(const dx of [1.55,5.05]){
   const fx=px+dx,fz=pz+1.48;
-  cyl(b,fx,.10,fz,1.10,.22,'lime',48);cyl(b,fx,.32,fz,.98,.045,'chalk',48);
-  cyl(b,fx,.365,fz,.22,.20,'lime');cyl(b,fx,.565,fz,.33,.10,'lime');
-  const jets=new Batch(3,scene);jets.group.position.set(fx,.365,fz);
-  for(let n=0;n<5;n++){
-   const theta=n*Math.PI*2/5, point=(r,y)=>new THREE.Vector3(Math.cos(theta)*r,y,Math.sin(theta)*r);
-   const path=new THREE.QuadraticBezierCurve3(point(.04,.30),point(.42,1.65),point(.82,0));
-   jets.add(new THREE.TubeGeometry(path,16,.035,6,false),'spray',false);
-  }
-  jets.done();pools.push(jets.group);
+  // plinth ring and basin: outer wall, coping lip, inner wall
+  cyl(b,fx,.10,fz,1.10,.06,'lime',56);
+  b.add(lathe([[1.04,.16],[1.04,.38],[1.10,.38],[1.10,.45],[.90,.45],[.90,.30]]).translate(fx,0,fz),'chalk');
+  b.add(new THREE.CylinderGeometry(.90,.90,.02,56).translate(fx,.35,fz),'water',false);          // basin water, below the coping
+  // pedestal with a flared foot and collar
+  cyl(b,fx,.36,fz,.22,.07,'lime',32);
+  cyl(b,fx,.43,fz,.12,.52,'chalk',32);
+  cyl(b,fx,.95,fz,.17,.05,'lime',32);
+  // upper bowl and its water
+  b.add(lathe([[.10,.98],[.40,1.06],[.54,1.12],[.54,1.17],[.48,1.17],[.12,1.07]]).translate(fx,0,fz),'chalk');
+  b.add(new THREE.CylinderGeometry(.47,.47,.015,48).translate(fx,1.145,fz),'water',false);
+  b.add(new THREE.CylinderGeometry(.045,.06,.12,20).translate(fx,1.20,fz),'lime');              // crown nozzle
+  // Water: only moving droplets. A crown jet of arcing streams falls back into the bowl,
+  // streams pour off the bowl rim into the basin, and small splashes rise where water lands.
+  const dropMat=new THREE.MeshBasicMaterial({color:'#b9cfe6'});
+  surfaces.push({id:3,material:dropMat,base:new THREE.Color('#b9cfe6'),selected:new THREE.Color('#ffffff')});
+  const G=3.6,rnd=(i)=>{const x=Math.sin(i*127.1+dx*311.7)*43758.5;return x-Math.floor(x)};
+  // stream: start radius/height, radial and vertical speed, flight time, directions, droplets per stream, droplet width
+  const streams=[
+   {r0:.02,y0:1.26,vr:.34,T:1.0,dirs:14,k:9,w:.013},      // crown jet, apex about 1.66, lands r .36 in the bowl
+   {r0:.02,y0:1.26,vr:.0,T:.62,dirs:1,k:6,w:.016,vy:1.1},  // short central spout
+   {r0:.56,y0:1.165,vr:.12,T:.676,dirs:24,k:6,w:.012,vy:.05} // overflow off the rim, lands r .64 in the basin
+  ];
+  const seeds=[];
+  streams.forEach((q,qi)=>{
+   const vy=q.vy??((1.16-q.y0+.5*G*q.T*q.T)/q.T);
+   for(let d=0;d<q.dirs;d++){const th=(d+.5*(qi%2))*Math.PI*2/q.dirs+.12*(rnd(d+qi*40)-.5),ph=rnd(d*3+qi*90+7);
+    for(let j=0;j<q.k;j++)seeds.push({kind:0,r0:q.r0,y0:q.y0,vr:q.vr*(.93+.14*rnd(d+50)),vy,T:q.T,th,ph:(ph+j/q.k)%1,w:q.w});}
+  });
+  // splashes where the jet meets the bowl and the overflow meets the basin
+  [{n:14,r0:.33,r1:.42,y:1.16,h:.06,size:.016},{n:22,r0:.62,r1:.78,y:.37,h:.11,size:.02}].forEach((q,qi)=>{
+   for(let n=0;n<q.n;n++)seeds.push({kind:1,...q,th:(n+rnd(n+qi*30))*Math.PI*2/q.n,ph:rnd(n*5+qi*70+3),sp:.8+.5*rnd(n+qi*11)});
+  });
+  const drops=new THREE.InstancedMesh(new THREE.CylinderGeometry(1,1,1,6),dropMat,seeds.length);drops.frustumCulled=false;scene.add(drops);
+  pools.push({drops,seeds,cx:fx,cz:fz,G});
  }
  b.done();
  moving.market={pools,top:base+h+1.6};
 }
 
  const ss=THREE.MathUtils.smoothstep,M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(1,1,1),P=new THREE.Vector3();
+ const V=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0),Q2=new THREE.Quaternion();
 
  const heights=[5.55,5.01,6.07,4.3];
  centers.forEach(([x,z],i)=>{districtTargets[i].y=heights[i]*scale*.45;pinPoints[i].set(x,heights[i]*scale+.52,z)});
@@ -3002,9 +3035,25 @@ const moving={};
  for(let i=0;i<7;i++){const u=((t*.115)+i/7)%1;f.path.getPointAt(u,P);
   M.compose(P,Q,S);f.belt.setMatrixAt(i,M);f.rims[i].position.copy(P);}
  f.belt.instanceMatrix.needsUpdate=true;
- // 04 two pools rise and fall in turn
- const m=moving.market,lv=still?.5:(1+Math.sin(t*.9))/2;
- m.pools[0].scale.y=.78+.32*lv;m.pools[1].scale.y=.78+.32*(1-lv);
+ // 04 fountains: droplets fly along their arcs, each a short streak pointing the way it moves
+ const m=moving.market;
+ m.pools.forEach((f)=>{
+  f.seeds.forEach((d,n)=>{
+   const u=still?(d.ph*.999):((t*.65*(d.kind?d.sp*1.1:1)/(d.kind?1:d.T)+d.ph)%1);
+   if(d.kind===0){
+    const tau=u*d.T,r=d.r0+d.vr*tau,y=d.y0+d.vy*tau-.5*f.G*tau*tau,vy=d.vy-f.G*tau;
+    const c=Math.cos(d.th),sn=Math.sin(d.th);
+    P.set(f.cx+c*r,y,f.cz+sn*r);V.set(c*d.vr,vy,sn*d.vr);const sp=V.length();
+    Q2.setFromUnitVectors(UP,V.multiplyScalar(1/(sp||1)));
+    const len=.035+.045*Math.min(sp/1.7,1),w=d.w*(u>.9?(1-u)*10:1);S.set(w,len,w);
+   }else{
+    const r=d.r0+(d.r1-d.r0)*u,y=d.y+4*d.h*u*(1-u),s=d.size*(1-.6*u);
+    P.set(f.cx+Math.cos(d.th)*r,y,f.cz+Math.sin(d.th)*r);Q2.identity();S.set(s,s*1.6,s);
+   }
+   M.compose(P,Q2,S);f.drops.setMatrixAt(n,M);
+  });
+  S.set(1,1,1);f.drops.instanceMatrix.needsUpdate=true;
+ });
  };
 }
 let animateProducts;
