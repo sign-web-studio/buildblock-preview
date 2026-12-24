@@ -3385,7 +3385,14 @@ async function loadCity(){
 }
 function refresh(){if(!pendingFrame)pendingFrame=requestAnimationFrame(render)}
 function resize(){
- W=viewport.clientWidth;H=viewport.clientHeight;renderer?.setSize(W,H,false);refresh();
+ // Investors hides the campus. Preserve the last valid projection while it has no layout.
+ const width=viewport.clientWidth,height=viewport.clientHeight;
+ if(!width||!height)return false;
+ if(width!==W||height!==H){
+  W=width;H=height;renderer?.setSize(W,H,false);
+ }
+ refresh();
+ return true;
 }
 const planLength=Math.hypot(axis.x,axis.z);
 const planBearing=0, originalPitch=Math.atan2(axis.y,planLength);
@@ -3418,7 +3425,8 @@ function updateMapInput(){
  document.querySelector('#overview').hidden=!products;
 }
 function render(now){
- pendingFrame=0;const audience=document.querySelector('#audience');
+ pendingFrame=0;
+ if(document.body.classList.contains('investor-page'))return;
   const reduced=motionPreference.matches,dt=Math.max(12,Math.min(60,now-previous));previous=now;
  const k=reduced?1:1-Math.exp(-dt/140);
  let busy=false;
@@ -3460,7 +3468,7 @@ function render(now){
   renderer.render(scene,view);
  }
  pins.forEach((pin,i)=>{const q=pinPoints[i].clone().project(view),x=(q.x*.5+.5)*W,y=(.5-q.y*.5)*H;
-  pin.style.left=x+'px';pin.style.top=y+'px';pin.hidden=(stage!=='product')||x<15||x>W-15||y<62||y>H-26;
+  pin.style.left=x+'px';pin.style.top=y+'px';pin.hidden=!Number.isFinite(x)||!Number.isFinite(y)||(stage!=='product')||x<15||x>W-15||y<62||y>H-26;
   if(!pin.hidden && loaded){
    picker.setFromCamera(q,view);
    const nearest=picker.intersectObjects(selectable,false)[0];
@@ -3507,7 +3515,7 @@ function drawDistrictLink(){
   const root=mast.getBoundingClientRect(), name=active.querySelector('.offer-name').getBoundingClientRect();
   const x=active.getBoundingClientRect().right-root.left+4,y=name.top+name.height/2-root.top;
   const target=pin.getBoundingClientRect(), endX=target.left-root.left-4,endY=target.top+target.height/2-root.top;
-  if(y>76 && y<H-38 && endX>x+35 && endY>60){
+  if(y>76 && y<H-38 && endX>x+35 && endX<W && endY>60 && endY<H){
    leader.firstElementChild.setAttribute('d',`M${x} ${y} H${x+15} L${endX-18} ${endY} H${endX}`);
    leader.lastElementChild.setAttribute('cx',x);leader.lastElementChild.setAttribute('cy',y);visible=true;
   }
@@ -3554,6 +3562,7 @@ function visit(i){
  select(i);if(!flight)revealSheet();
 }
 function reading(){
+ if(document.body.classList.contains('investor-page'))return;
  if(overlayHost){
   const rect=overlayHost.getBoundingClientRect();
   if(rect.bottom>68&&rect.top<innerHeight)return;
@@ -3635,7 +3644,15 @@ document.addEventListener('click',e=>{
  if(i>=0&&!document.body.classList.contains('investor-page')){e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);showRow(i,true)}
  else if(overlayHost){dismiss();manual=false}
 });
-function restore(){const i=rows.findIndex(r=>'#'+r.id===location.hash);if(i>=0)showRow(i,true);else{dismiss();manual=false;reading()}}
+function restore(){
+ if(!resize()){
+  leader.classList.remove('visible');
+  return;
+ }
+ const i=rows.findIndex(r=>'#'+r.id===location.hash);
+ if(i>=0)showRow(i,true);
+ else{dismiss();manual=false;reading()}
+}
 for(const type of ['wheel','touchmove'])window.addEventListener(type,()=>manual=false,{passive:true});
 window.addEventListener('keydown',e=>{if(['PageDown','PageUp','ArrowDown','ArrowUp','Home','End',' '].includes(e.key))manual=false});
 window.addEventListener('pointerdown',e=>{if(e.clientX>=document.documentElement.clientWidth-1)manual=false});
@@ -3643,8 +3660,17 @@ window.addEventListener('scroll',reading,{passive:true});window.addEventListener
 document.querySelector('#site-menu').addEventListener('click',e=>{if(e.target.closest('a'))document.querySelector('#site-menu').close()});
 document.querySelectorAll('.tech,.served,.role,.contact').forEach(el=>el.classList.add('arrived'));
 
-resize();focusMap(lit,lit>=0);reading();chapterAngle=cameraAngle;pitch=goalPitch;subject.copy(desired);size=goalSize;shift=goalShift;raise=goalRaise;
-new ResizeObserver(()=>{const old=W;resize();if((old<761)!==(W<761)){focusMap(lit,lit>=0);reading()}}).observe(viewport);
+function syncViewport(){
+ if(!resize())return;
+ focusMap(lit,lit>=0);
+ reading();
+ flight=null;
+ if(pendingSheet)revealSheet();
+ chapterAngle=cameraAngle;pitch=goalPitch;subject.copy(desired);size=goalSize;shift=goalShift;raise=goalRaise;
+}
+syncViewport();
+new ResizeObserver(syncViewport).observe(viewport);
+window.addEventListener('pageshow',event=>{if(event.persisted)syncViewport()});
 loadCity().catch(e=>{console.error('City preview:',e);document.querySelector('.map-tools span').textContent='Select a district';document.querySelector('#turn').hidden=true;refresh()});
 </script><script>
 (() => {
