@@ -1672,7 +1672,7 @@ form.addEventListener('submit',async event=>{
   filter:invert(1); /* cancel the global page inversion for the illustration */
   position:relative;overflow:hidden;display:grid;place-items:center;
   min-height:calc(100svh - 62px);padding:38px 20px 64px;
-  background:radial-gradient(ellipse at 50% 44%,#182333,transparent 62%),#080b11;color:#f3f6fa
+  background:radial-gradient(ellipse at 50% 44%,#242426,transparent 62%),#050505;color:#f5f5f5
 }
 .back{position:absolute;inset:0;pointer-events:none;user-select:none;filter:blur(9px);opacity:.18;padding:5vw;
   mask-image:radial-gradient(ellipse at center,transparent 24%,black 85%)}
@@ -1684,13 +1684,13 @@ h1,h2,p{margin:0}
 .availability{position:relative;text-align:center}
 svg{display:block;width:clamp(220px,min(74vw,39svh),370px);margin:0 auto 18px;transition:filter .4s}
 h1{font-size:clamp(30px,3.25vw,46px);font-weight:500;line-height:1.14;letter-spacing:-.05em}
-p{font-size:clamp(16px,1.4vw,20px);letter-spacing:-.018em;color:#bdc9d8;margin-top:14px}
+p{font-size:clamp(16px,1.4vw,20px);letter-spacing:-.018em;color:#bdbdbf;margin-top:14px}
 span{white-space:nowrap}
 .lift,.cable{animation:hoist 7s ease-in-out infinite alternate}
 .cable{transform-origin:270px -126px;animation-name:reel}
 @keyframes hoist{from{transform:translateY(-12px)}to{transform:translateY(-48px)}}
 @keyframes reel{from{transform:scaleY(.8)}to{transform:scaleY(.2)}}
-@media(hover:hover){svg:hover{filter:drop-shadow(0 0 12px #a7caff44)}}
+@media(hover:hover){svg:hover{filter:drop-shadow(0 0 12px #ffffff33)}}
 @media(prefers-reduced-motion:reduce){.lift,.cable{animation:none}.lift{transform:translateY(-30px)}.cable{transform:scaleY(.5)}svg{transition:none}}
 @media(max-width:760px){
  .stage{min-height:calc(100svh - 54px - env(safe-area-inset-top,0px))}
@@ -1711,55 +1711,59 @@ span{white-space:nowrap}
 </div>
 </div></div>
 <main class="availability">
-<svg viewBox="-65 -240 670 680" aria-hidden="true" fill="none" stroke="#273443" stroke-width="1.1" stroke-linejoin="round">
+<svg viewBox="-65 -240 670 680" aria-hidden="true" fill="none" stroke="#171719" stroke-width="1.1" stroke-linejoin="round">
 <defs>
-<pattern id="grid" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 40 0 80 20 40 40Z" stroke="#546577" stroke-width=".7"/></pattern>
+<pattern id="grid" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 40 0 80 20 40 40Z" stroke="#555558" stroke-width=".7"/></pattern>
 <radialGradient id="fade"><stop offset=".42" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
 <mask id="soft"><ellipse cx="266" cy="279" rx="454" ry="161" fill="url(#fade)"/></mask>
-<linearGradient id="pier"><stop stop-color="#fff"/><stop offset=".55" stop-color="#eaeaea"/><stop offset="1" stop-color="#bebebe"/></linearGradient>
-<g id="slab"><path d="M62 260 237 172.5 477 292.5 302 380Z" fill="#f4f4f4"/><path d="M62 260 302 380V388L62 268Z" fill="#d6d6d6"/><path d="M302 380 477 292.5V300.5L302 388Z" fill="#ababab"/></g>
+<linearGradient id="pier" ><stop offset="0%" stop-color="#767676"/><stop offset="22%" stop-color="#dedede"/><stop offset="39%" stop-color="#ffffff"/><stop offset="67%" stop-color="#b7b7b7"/><stop offset="100%" stop-color="#545454"/></linearGradient>
+<linearGradient id="roofSilver" x1="0%" y1="82%" x2="95%" y2="18%"><stop offset="0%" stop-color="#282828"/><stop offset="30%" stop-color="#545454"/><stop offset="55%" stop-color="#b7b7b7"/><stop offset="65%" stop-color="#dcdcdc"/><stop offset="88%" stop-color="#717171"/><stop offset="100%" stop-color="#474747"/></linearGradient>
+<linearGradient id="facade" x2="90%" y2="22%"><stop offset="0%" stop-color="#424242"/><stop offset="48%" stop-color="#a1a1a1"/><stop offset="100%" stop-color="#565656"/></linearGradient>
+<linearGradient id="side" x2="90%" y2="30%"><stop offset="0%" stop-color="#242424"/><stop offset="64%" stop-color="#767676"/><stop offset="100%" stop-color="#484848"/></linearGradient>
+<linearGradient id="pediment" x2="100%" y2="30%"><stop offset="0%" stop-color="#919191"/><stop offset="59%" stop-color="#f5f5f5"/><stop offset="100%" stop-color="#989898"/></linearGradient>
+<g id="slab"><path d="M62 260 237 172.5 477 292.5 302 380Z" fill="#cacacd"/><path d="M62 260 302 380V388L62 268Z" fill="#838386"/><path d="M302 380 477 292.5V300.5L302 388Z" fill="#525255"/></g>
 <g id="column">
 <path d="M-13 0 0-6.5 13 0 0 6.5Z" fill="#fff"/><path d="M-13 0 0 6.5 13 0V6L0 12.5 -13 6Z" fill="#d9d9d9"/>
 <path d="M-9-111V-3C-9 3 9 3 9-3V-111" fill="url(#pier)"/>
-<path d="M-5-106V-6M0-104V-5M5-106V-6" stroke="#a1a1a1" stroke-width=".8"/>
+<path d="M-5-106V-6M0-104V-5M5-106V-6" stroke="#747477" stroke-width=".8"/>
 <path d="M-12-115V-108Q0-98 12-108V-115" fill="#cacaca"/>
 </g>
-<g id="bay" fill="#646464"><path d="M0 0V-79L17-70.5V8.5Z"/><path d="M1-59 16-51M8-75V3" stroke="#c7c7c7"/></g>
+<g id="bay" fill="#171719"><path d="M0 0V-79L17-70.5V8.5Z"/><path d="M1-59 16-51M8-75V3" stroke="#c7c7c7"/></g>
 </defs>
 <path d="M-190 110H725V448H-190Z" fill="url(#grid)" mask="url(#soft)" stroke="none"/>
 <path d="M62 269 302 389 555 263 315 143Z" fill="#737373" opacity=".14" stroke="none"/>
-<g stroke="#c2d1df" stroke-width="2">
-<path d="M420 200V-136H446V200" fill="#192635"/>
-<path d="M420-136L446-110 420-84 446-58 420-32 446-6 420 20 446 46 420 72 446 98 420 124 446 150" stroke="#8498af"/>
+<g stroke="#d8d8db" stroke-width="2">
+<path d="M420 200V-136H446V200" fill="#19191a"/>
+<path d="M420-136L446-110 420-84 446-58 420-32 446-6 420 20 446 46 420 72 446 98 420 124 446 150" stroke="#909094"/>
 <path d="M132-158 433-220 498-158M419-158 433-220 447-158" stroke-width="1.6"/>
-<path d="M108-158H510V-136H108Z" fill="#223347"/>
+<path d="M108-158H510V-136H108Z" fill="#29292c"/>
 <path d="M108-136L128-158 148-136 168-158 188-136 208-158 228-136 248-158 268-136 288-158 308-136 328-158 348-136 368-158 388-136 408-158 428-136 448-158 468-136 488-158 508-136"/>
-<path d="M386-136H420V-102H386Z M472-136H510V-108H472Z M255-136H285V-126H255Z" fill="#91a4b7"/>
-<path d="M390-131H409V-115H390Z" fill="#172536"/>
+<path d="M386-136H420V-102H386Z M472-136H510V-108H472Z M255-136H285V-126H255Z" fill="#b5b5b8"/>
+<path d="M390-131H409V-115H390Z" fill="#0b0b0c"/>
 <path class="cable" d="M267-126V-66M273-126V-66"/>
 </g>
 <use href="#slab"/><use href="#slab" transform="translate(13.5 4) scale(.95)"/><use href="#slab" transform="translate(27 8) scale(.9)"/>
-<path d="M131 219V99L334 200.5V320.5Z" fill="#e2e2e2"/>
-<path d="M334 320.5V200.5L437 149V269Z" fill="#b5b5b5"/>
-<path d="M348 298V205L423 167.5V260.5Z" fill="#878787"/>
+<path d="M131 219V99L334 200.5V320.5Z" fill="url(#facade)"/>
+<path d="M334 320.5V200.5L437 149V269Z" fill="url(#side)"/>
+<path d="M348 298V205L423 167.5V260.5Z" fill="#343437"/>
 <path d="M363 290V198M378 283V190M393 275V183M408 268V175" stroke="#ebebeb" stroke-width="5"/>
 <use href="#bay" x="151" y="217"/><use href="#bay" x="185" y="234"/><use href="#bay" x="219" y="251"/><use href="#bay" x="253" y="268"/><use href="#bay" x="287" y="285"/>
 <use href="#column" x="111" y="230"/><use href="#column" x="147" y="248"/><use href="#column" x="183" y="266"/><use href="#column" x="219" y="284"/><use href="#column" x="255" y="302"/><use href="#column" x="291" y="320"/>
-<path d="M86 104 314 218V236L86 122Z" fill="#cecece"/><path d="M314 218 453 148.5V166.5L314 236Z" fill="#878787"/>
-<path d="M86 104 225 34.5 453 148.5 314 218Z" fill="#617389"/>
+<path d="M86 104 314 218V236L86 122Z" fill="#87878b"/><path d="M314 218 453 148.5V166.5L314 236Z" fill="#343437"/>
+<path d="M86 104 225 34.5 453 148.5 314 218Z" fill="#404043"/>
 <g class="lift">
 <!-- Both roof planes share the ridge. Each rear vertex is offset by (140,-70). -->
 <path d="M80 102 220 32 340 28 200 98Z" fill="#c0c0c0"/>
 <path d="M110 101 250 31M140 100 280 30M170 99 310 29" stroke="#939393"/>
-<path d="M200 98 340 28 460 152 320 222Z" fill="#697e94"/>
-<path d="M230 129 370 59M260 160 400 90M290 191 430 121" stroke="#9eafbf"/>
+<path d="M200 98 340 28 460 152 320 222Z" fill="url(#roofSilver)"/>
+<path d="M230 129 370 59M260 160 400 90M290 191 430 121" stroke="#dfdfe1" stroke-opacity=".42"/>
 <path d="M80 102 200 98 320 222Z" fill="#fbfbfb"/>
-<path d="M108 110 200 107 292 202Z" fill="#d5d5d5"/>
-<path d="M123 115 200 112.5 277 192Z" fill="#f0f0f0"/>
+<path d="M108 110 200 107 292 202Z" fill="#606063"/>
+<path d="M123 115 200 112.5 277 192Z" fill="url(#pediment)"/>
 <path d="M80 102 320 222V230L80 110Z" fill="#c8c8c8"/>
 <path d="M320 222 460 152V160L320 230Z" fill="#6d6d6d"/>
-<path d="M200 98 270-66 340 28" stroke="#cddce9" stroke-width="2.5"/>
-<circle cx="270" cy="-66" r="7" fill="#dfeaf6"/>
+<path d="M200 98 270-66 340 28" stroke="#e1e1e2" stroke-width="2.5"/>
+<circle cx="270" cy="-66" r="7" fill="#fafafa"/>
 </g></svg>
 <h1>Investor Relations</h1>
 <p>Investor information is coming soon. <span>Stay tuned.</span></p>
