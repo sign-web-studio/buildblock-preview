@@ -1566,6 +1566,98 @@ body header.pad nav a:not(:hover):not([aria-current]) {color:var(--lead-ink)}
 body .site-tail .end .foot :is(a,span) {color:var(--heading-ink)!important}
 body .site-tail .end :is(.foot small,.footer-utility,.footer-utility *,small) {color:#bcbcbc!important}
 body .site-tail .end :is(a,summary):is(:hover,:focus-visible) {color:white!important}
+
+/* Contact — local palette accounts for the site's inverted canvas. */
+#contact {
+ --field-bg:#e8e8e8; --field-stroke:#d0d0d0; --field-hover:#888; --field-text:#111;
+ --hint:#686868; --action-bg:linear-gradient(110deg,#312d28,#040404 72%,#191816);
+ --action-text:#fff; --invalid:#005959;
+ scroll-margin-top:64px;
+}
+body.investor-page #contact {
+ --field-bg:#060606; --field-stroke:#484848; --field-hover:#929292; --field-text:#f8f8f8;
+ --hint:#999; --action-bg:linear-gradient(110deg,#d4d4d4,#fff); --action-text:#000; --invalid:#a8eddb;
+}
+#contact .contact-disclosure summary,#contact .inquiry button.key {
+ display:inline-flex;align-items:center;justify-content:space-between;gap:28px;
+ min-height:46px;padding:0 19px;border:1px solid transparent;border-radius:6px;
+ font:inherit;font-size:15px;font-weight:500;line-height:1.25;text-transform:none;letter-spacing:-.02em;
+ background:var(--action-bg)!important;color:var(--action-text)!important;cursor:pointer;
+ transition:filter .2s,border-color .2s;
+}
+#contact .contact-disclosure[open] summary {
+ background:transparent!important;color:var(--field-text)!important;border-color:var(--field-stroke);
+}
+#contact summary::after {content:"";width:14px;height:14px;
+ background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,
+ linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transition:transform .24s}
+#contact [open] summary::after {transform:rotate(45deg)}
+#contact .inquiry button::after {content:"";width:16px;height:16px;background:currentColor;
+ clip-path:polygon(16% 75%,77% 14%,24% 14%,24% 4%,94% 4%,94% 74%,84% 74%,84% 21%,23% 82%);
+ transition:transform .2s}
+#contact .inquiry button:disabled{cursor:wait;opacity:.68}
+#contact :is(summary,button):focus-visible {outline:2px solid var(--field-text);outline-offset:4px}
+#contact .inquiry {
+ grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:23px var(--gutter);
+ padding:22px 0 0;margin:0;min-width:0;width:100%;color:var(--field-text);
+}
+#contact .inquiry label,#contact .topic-group {display:grid;min-width:0;font-size:14px;font-weight:500;line-height:1.4;gap:9px;color:var(--field-text)!important}
+#contact .email-title {display:flex;justify-content:space-between;align-items:baseline}
+#contact .email-title small {font:inherit;font-weight:400;font-size:12px;letter-spacing:0;text-transform:none;color:var(--hint)}
+#contact .inquiry :is(input,textarea,select,.topic-trigger) {
+ display:block;width:100%;min-height:48px;box-sizing:border-box;margin:0;
+ font:inherit;font-size:16px;font-weight:400;letter-spacing:-.015em;line-height:1.45;
+ padding:11px 14px;background:var(--field-bg);color:var(--field-text)!important;
+ border-radius:6px;border:1px solid var(--field-stroke)!important;transition:border-color .2s,box-shadow .2s;
+}
+#contact .inquiry textarea {resize:vertical;min-height:113px}
+#contact .inquiry :is(input,textarea)::placeholder,#contact .inquiry select:has(option:first-child:checked){color:var(--hint)!important;opacity:1}
+#contact .topic-field{position:relative;min-width:0}
+
+#contact .topic-field [hidden]{display:none!important}
+#contact .topic-trigger{cursor:pointer;display:flex!important;align-items:center;justify-content:space-between;gap:6px}
+#contact .topic-trigger[data-empty]{color:var(--hint)!important}
+#contact .topic-trigger::after{content:"";width:7px;height:7px;margin:0 5px 4px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#contact .topic-trigger[aria-expanded=true]::after{transform:rotate(225deg);margin-top:7px}
+#contact .topic-field{z-index:1}
+#contact .topic-list{
+ position:absolute;inset:calc(100% + 6px) 0 auto;padding:5px;overflow:auto;overscroll-behavior:contain;
+ border:1px solid var(--field-stroke);border-radius:8px;background:var(--field-bg);color:var(--field-text);
+ box-shadow:0 12px 32px #ffffff26;font-size:15px;font-weight:400;
+}
+#contact .topic-list.above{inset:auto 0 calc(100% + 6px)}
+#contact [role=option]{display:flex;align-items:center;justify-content:space-between;min-height:40px;padding:8px 10px;border-radius:4px;cursor:pointer}
+#contact [role=option][aria-selected=true]{font-weight:500}
+#contact [role=option][aria-selected=true]::after{content:"";width:11px;height:6px;transform:rotate(-45deg);border:solid currentColor;border-width:0 0 1.6px 1.6px;margin:0 5px 4px}
+#contact [role=option].active{background:color-mix(in srgb,var(--field-text) 12%,var(--field-bg))}
+#contact [role=option]:last-child{color:var(--hint);border-top:1px solid var(--field-stroke);border-radius:0}
+@media(pointer:coarse){#contact [role=option]{min-height:44px}}
+#contact .inquiry :is(input,textarea,select,.topic-trigger):hover,#contact [open] summary:hover{border-color:var(--field-hover)!important}
+#contact .inquiry :is(input,textarea,select,.topic-trigger):focus{outline:none;border-color:var(--hint)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--field-text) 9%,transparent)}
+#contact .inquiry input[aria-invalid=true]{border-color:color-mix(in srgb,var(--invalid) 52%,var(--field-stroke))!important;box-shadow:none}
+#contact #email-error:not(:empty)::before{content:"!";display:grid;place-content:center;width:14px;height:14px;flex:none;border:1px solid currentColor;border-radius:50%;font:600 10px/1 Arial;margin-top:2px}
+#contact #email-error {display:flex;align-items:flex-start;gap:7px;font-size:13px;color:var(--invalid);font-weight:400}
+#contact #email-error:empty{display:none}
+#contact .send-row{grid-column:1/-1;display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+#contact .preview-note{font-size:13px;color:var(--hint)}
+#contact form[action]:not([action=""]) .preview-note,#contact form:has(output:not(:empty)) .preview-note{display:none}
+#contact .inquiry output{font-size:14px;color:var(--field-text)}
+@media(max-width:750px){#contact .send-row{justify-content:center}}
+@media(prefers-reduced-motion:reduce){#contact summary::after,#contact .inquiry button::after{transition:none}}
+@media(hover:hover){
+ #contact .inquiry button:hover::after{transform:translate(2px,-2px)}
+ #contact .inquiry button:hover,#contact details:not([open]) summary:hover{filter:contrast(1.15) brightness(.9)}
+}
+@keyframes contact-in {from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){#contact [open] .inquiry{animation:contact-in .26s ease-out}}
+@media(max-width:750px){
+ #contact .topic-list{position:static;margin-top:6px;scroll-margin-bottom:36px;box-shadow:none}
+ #contact .inquiry{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:14px}
+ #contact .contact-disclosure summary{min-height:44px;gap:14px;font-size:14px;padding:0 13px}
+ #contact .inquiry button.key{width:100%;min-height:48px}
+ #contact .inquiry label,#contact .topic-group{gap:7px}
+}
+@media(max-width:350px){#contact h2{font-size:21px}}
 </style></head><body>
 <header class="pad"><a class="brand" href="#" aria-label="Buildblock home"><svg class="brand-lockup" viewBox="338 297 880 166" aria-hidden="true">
 <path d="M339 298L443.766 314.207V350.671L339 334.465V298Z" fill="currentColor"/>
@@ -1593,7 +1685,9 @@ body .site-tail .end :is(a,summary):is(:hover,:focus-visible) {color:white!impor
 <a class="map-auth" href="#business-auth">Buildblock Auth</a><div class="map-stem" aria-hidden="true"></div>
 <div class="tech-foundation"><h3 class="foundation-heading">Shared engineering foundation</h3>
 <ul aria-label="Shared engineering foundation"><li>Smart contracts</li><li>Chain connectivity</li><li>APIs</li><li>Identity verification</li><li>Transaction processing</li><li>Systems integration</li></ul><div class="engineering-side"><a href="#business-engineering">Engineering Services</a><span>Builds on the same foundation</span></div></div></figure></div></section>
-<div class="closing"><section class="pad served" id="audience"><h2>Built for</h2><div><article><h3>Digital asset businesses.</h3><p>Teams that need smart contracts, token infrastructure and onboarding they don't want to build alone.</p></article><article><h3>Financial technology and payment companies.</h3><p>Services that need to verify and onboard customers across products.</p></article><article><h3>Crypto asset issuers.</h3><p>Smaller and emerging issuers preparing a qualifying offering.</p></article><article><h3>Public companies and market participants.</h3><p>Issuers and eligible participants interested in trading tokenized shares.</p></article></div></section></div></div></main><div class="site-tail"><div class="closing"><section class="pad role" id="role"><small>Our role</small><h2>We build the infrastructure.<br>Our&nbsp;customers run their&nbsp;business.</h2><p>Buildblock Tech provides software and technology infrastructure. We do not act as a broker-dealer or investment adviser, and we do not trade securities on behalf of customers. Businesses and issuers using our platforms remain responsible for their offerings, disclosures, customer due diligence and regulatory compliance.</p></section><section class="contact pad" id="contact"><h2>Work with us</h2><p>Tell us what you're building. Our team will get back to you.</p><details class="contact-disclosure"><summary>Contact us</summary><form class="inquiry" method="post"><label>Name<input name="name"></label><label>Company<input name="company"></label><label>Email<input type="email" name="email" required></label><label>I'm interested in<select name="interest"><option></option><option>Engineering Services</option><option>Buildblock Auth</option><option>Buildblock Foundry</option><option>Buildblock Market</option><option>Investor relations</option><option>Other</option></select></label><label>Message<textarea name="message" rows="3"></textarea></label><button class="key dark">Send message</button><output aria-live="polite"></output></form></details></section></div><footer class="end pad"><div class="footer-atmosphere" aria-hidden="true"></div><div class="foot"><div><small>Products</small><a href="#business-engineering">Engineering Services</a><a href="#business-auth">Buildblock Auth</a><a href="#business-foundry">Buildblock Foundry</a><a href="#business-market">Buildblock Market</a></div><div><small>Company</small><a href="#approach">About</a><a href="#contact">Contact</a></div><div><small>Investors</small><a href="#investors">Investor Relations</a><a href="#investors-filings">Public Filings</a></div></div><div class="footer-utility"><small>Legal</small><span>Terms</span><span>Privacy</span><span>Risk Disclosures</span><details class="footer-disclosure"><summary>Forward-looking statements</summary><p>This website contains forward-looking statements, including statements about products under development, regulatory developments and our commercial plans. Words such as “intend,” “expect,” “may” and “designed to” identify these statements. They are not guarantees, and actual results may differ materially. See our filings with the SEC for a discussion of risk factors.</p></details><a class="back-top" href="#top">Back to top ↑</a></div><small>© 2026 Buildblock Tech Inc. All rights reserved.</small><svg class="footer-wordmark" viewBox="578 322 641 99" aria-hidden="true"><defs>
+<div class="closing"><section class="pad served" id="audience"><h2>Built for</h2><div><article><h3>Digital asset businesses.</h3><p>Teams that need smart contracts, token infrastructure and onboarding they don't want to build alone.</p></article><article><h3>Financial technology and payment companies.</h3><p>Services that need to verify and onboard customers across products.</p></article><article><h3>Crypto asset issuers.</h3><p>Smaller and emerging issuers preparing a qualifying offering.</p></article><article><h3>Public companies and market participants.</h3><p>Issuers and eligible participants interested in trading tokenized shares.</p></article></div></section></div></div></main><div class="site-tail"><div class="closing"><section class="pad role" id="role"><small>Our role</small><h2>We build the infrastructure.<br>Our&nbsp;customers run their&nbsp;business.</h2><p>Buildblock Tech provides software and technology infrastructure. We do not act as a broker-dealer or investment adviser, and we do not trade securities on behalf of customers. Businesses and issuers using our platforms remain responsible for their offerings, disclosures, customer due diligence and regulatory compliance.</p></section><section class="contact pad" id="contact"><h2>Work with us</h2><p>Tell us what you're building. Our team will get back to you.</p><details class="contact-disclosure"><summary>Contact us</summary><form class="inquiry" method="post"><label>Name<input name="name" autocomplete="name" placeholder="Full name"></label><label>Company<input name="company" autocomplete="organization" placeholder="Company name"></label><label><span class="email-title">Email <small>Required</small></span><input type="email" name="email" required autocomplete="email" placeholder="name@company.com" aria-describedby="email-error"><span role="alert" id="email-error"></span></label><div class="topic-group"><span id="topic-label">I'm interested in</span><div class="topic-field"><select name="interest"><option value="">Select a topic</option><option>Engineering Services</option><option>Buildblock Auth</option><option>Buildblock Foundry</option><option>Buildblock Market</option><option>Investor relations</option><option>Other</option></select>
+<div class="topic-trigger" role="combobox" tabindex="0" aria-expanded="false" aria-controls="topic-options" aria-labelledby="topic-label"></div>
+<div class="topic-list" id="topic-options" role="listbox" aria-labelledby="topic-label" hidden></div></div></div><label>Message<textarea name="message" rows="4" placeholder="Tell us about your project or question."></textarea></label><div class="send-row"><button class="key dark">Send message</button><span class="preview-note">Preview only. Messages won’t be sent.</span></div><output aria-live="polite"></output></form></details></section></div><footer class="end pad"><div class="footer-atmosphere" aria-hidden="true"></div><div class="foot"><div><small>Products</small><a href="#business-engineering">Engineering Services</a><a href="#business-auth">Buildblock Auth</a><a href="#business-foundry">Buildblock Foundry</a><a href="#business-market">Buildblock Market</a></div><div><small>Company</small><a href="#approach">About</a><a href="#contact">Contact</a></div><div><small>Investors</small><a href="#investors">Investor Relations</a><a href="#investors-filings">Public Filings</a></div></div><div class="footer-utility"><small>Legal</small><span>Terms</span><span>Privacy</span><span>Risk Disclosures</span><details class="footer-disclosure"><summary>Forward-looking statements</summary><p>This website contains forward-looking statements, including statements about products under development, regulatory developments and our commercial plans. Words such as “intend,” “expect,” “may” and “designed to” identify these statements. They are not guarantees, and actual results may differ materially. See our filings with the SEC for a discussion of risk factors.</p></details><a class="back-top" href="#top">Back to top ↑</a></div><small>© 2026 Buildblock Tech Inc. All rights reserved.</small><svg class="footer-wordmark" viewBox="578 322 641 99" aria-hidden="true"><defs>
 <linearGradient id="silver-tone" gradientUnits="userSpaceOnUse" x1="0" y1="322" x2="0" y2="421">
 <stop stop-color="#b1b1b1"/><stop offset=".5" stop-color="#6d6d6d"/><stop offset="1" stop-color="#2c2c2c"/>
 </linearGradient>
@@ -1620,23 +1714,122 @@ body .site-tail .end :is(a,summary):is(:hover,:focus-visible) {color:white!impor
 <dialog id="site-menu"><form method="dialog"><button>Close ×</button></form><nav aria-label="Site menu"><a href="#business">Products</a><a href="#technology">Technology</a><a href="#contact">Contact</a><a href="#investors">Investor Relations</a></nav></dialog>
 
 <script>
-const interest=document.querySelector('select');
+const interest=document.querySelector('.inquiry select');
+const topic=interest.parentElement, trigger=topic.querySelector('.topic-trigger'), list=topic.querySelector('.topic-list');
+let activeOption=0, prefix='', lastKey=0;
+interest.hidden=true;
+const choices=[...interest.options].slice(1).concat(interest.options[0]).map(option=>{
+  const row=document.createElement('div');
+  row.id='topic-'+option.index;
+  row.setAttribute('role','option');
+  row.textContent=option.value||'Clear selection';
+  list.append(row);
+  row.addEventListener('pointermove',()=>highlight(option.index,false));
+  row.addEventListener('click',()=>choose(option.index));
+  return row;
+});
+function syncTopic(){
+  trigger.textContent=interest.selectedOptions[0].text;
+  trigger.toggleAttribute('data-empty',!interest.value);
+  choices.forEach(row=>row.setAttribute('aria-selected',row.id==='topic-'+interest.selectedIndex));
+  choices.at(-1).hidden=!interest.value;
+}
+function highlight(index,scroll=true){
+  activeOption=index;
+  const row=document.getElementById('topic-'+index);
+  choices.forEach(item=>item.classList.toggle('active',item===row));
+  trigger.setAttribute('aria-activedescendant',row.id);
+  if(scroll){
+    const item=row.getBoundingClientRect(),box=list.getBoundingClientRect();
+    if(item.top<box.top)list.scrollTop+=item.top-box.top;
+    else if(item.bottom>box.bottom)list.scrollTop+=item.bottom-box.bottom;
+  }
+}
+function placeList(){
+  if(list.hidden)return;
+  if(getComputedStyle(list).position==='static'){
+    list.style.maxHeight='min(340px,48svh)';
+    return;
+  }
+  const rect=trigger.getBoundingClientRect(),above=rect.top-82,below=innerHeight-rect.bottom-16;
+  const up=below<list.scrollHeight+2&&above>below;
+  list.classList.toggle('above',up);
+  list.style.maxHeight=Math.max(96,up?above:below)+'px';
+}
+function toggleTopic(open){
+  list.hidden=!open;
+  trigger.setAttribute('aria-expanded',open);
+  prefix='';
+  if(open){
+    placeList();
+    if(getComputedStyle(list).position==='static')list.scrollIntoView({block:'nearest',behavior:'instant'});
+    highlight(interest.selectedIndex||1);
+  }
+  else trigger.removeAttribute('aria-activedescendant');
+}
+function choose(index){
+  interest.selectedIndex=index;
+  interest.dispatchEvent(new Event('change',{bubbles:true}));
+  toggleTopic(false);
+  trigger.focus({preventScroll:true});
+  trigger.scrollIntoView({block:'nearest',behavior:'instant'});
+}
+trigger.onclick=()=>{trigger.focus({preventScroll:true});toggleTopic(list.hidden)};
+document.getElementById('topic-label').onclick=()=>trigger.focus();
+trigger.onblur=()=>toggleTopic(false);
+list.onmousedown=e=>e.preventDefault();
+document.addEventListener('pointerdown',e=>{if(!list.hidden&&!topic.contains(e.target))toggleTopic(false)});
+window.addEventListener('resize',placeList);
+window.addEventListener('scroll',placeList,{passive:true});
+trigger.addEventListener('keydown',e=>{
+  const key=e.key;
+  if(key==='Tab'){toggleTopic(false);return}
+  if(key==='Escape'&&list.hidden)return;
+  const typing=key.length===1&&key!==' '&&!e.metaKey&&!e.ctrlKey&&!e.altKey;
+  if(!typing&&!['Enter',' ','Escape','ArrowUp','ArrowDown','Home','End'].includes(key))return;
+  e.preventDefault();e.stopPropagation();
+  if(key==='Escape')return toggleTopic(false);
+  if(key==='Enter'||key===' ')return list.hidden?toggleTopic(true):choose(activeOption);
+  const wasClosed=list.hidden;
+  if(wasClosed)toggleTopic(true);
+  const indices=choices.filter(row=>!row.hidden).map(row=>Number(row.id.slice(6)));
+  if(typing){
+    prefix=(Date.now()-lastKey<700?prefix:'')+key.toLowerCase();lastKey=Date.now();
+    const match=indices.find(i=>interest.options[i].text.toLowerCase().startsWith(prefix));
+    if(match!==undefined)highlight(match);
+  }else if(key==='Home'||key==='End')highlight(indices.at(key==='Home'?0:-1));
+  else if(!wasClosed)highlight(indices[Math.max(0,Math.min(indices.length-1,indices.indexOf(activeOption)+(key==='ArrowDown'?1:-1)))]);
+});
+interest.addEventListener('change',syncTopic);
+interest.form.addEventListener('reset',()=>queueMicrotask(syncTopic));
+syncTopic();
 
 function show(id){document.getElementById(id).showModal()}
 document.querySelectorAll('[data-ir]').forEach(a=>a.onclick=e=>{e.preventDefault();show('investors')});
 document.querySelectorAll('[data-contact],[data-general]').forEach(a=>a.onclick=e=>{e.preventDefault();interest.selectedIndex=Number(a.dataset.contact||0);show('inquiry')});
-document.querySelectorAll('[data-topic]').forEach(link=>link.onclick=()=>{
+const disclosure=document.querySelector('.contact-disclosure');
+document.querySelectorAll('a[href="#contact"]').forEach(link=>link.addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  if(link.dataset.topic)interest.selectedIndex=Number(link.dataset.topic);
+  syncTopic();
   clearFeedback();
-  interest.selectedIndex=Number(link.dataset.topic);
-  document.querySelector('.contact-disclosure').open=true;
-});
+  disclosure.open=true;
+}));
+if(location.hash==='#contact')disclosure.open=true;
 const form=document.querySelector('.inquiry'),email=form.elements.email;
 const feedback=form.querySelector('output'), send=form.querySelector('button');
 function clearFeedback(){feedback.textContent=''}
 form.addEventListener('input',clearFeedback);
 form.addEventListener('change',clearFeedback);
+const emailError=document.getElementById('email-error');
+email.addEventListener('input',()=>{
+  email.removeAttribute('aria-invalid');
+  emailError.textContent='';
+});
 email.addEventListener('invalid',()=>{
-  feedback.textContent=email.value?'Enter a valid email address, like name@company.com.':'Enter your email address.';
+  toggleTopic(false);
+  email.setAttribute('aria-invalid','true');
+  emailError.textContent=email.value?'Enter a valid email address, like name@company.com.':'Enter your email address.';
 });
 form.noValidate=true;
 form.addEventListener('submit',async event=>{
@@ -1803,7 +1996,7 @@ document.addEventListener('click',event=>{
   if(!link||!document.body.classList.contains('investor-page'))return;
   if(link.hash==='#contact'){
     event.preventDefault();
-    interest.value='Investor relations';
+    interest.value='Investor relations';syncTopic();
     document.querySelector('.contact-disclosure').open=true;
     document.getElementById('contact').scrollIntoView();
   }else if(link.hash===location.hash){
